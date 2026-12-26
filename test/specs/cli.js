@@ -110,6 +110,18 @@ describe('cli', () => {
     output.stdout[output.stdout.length - 1].should.equal('\n');
   });
 
+  it('accepts separate rm flags', () => {
+    const dir = fs.mkdtempSync('shx-rm-');
+    try {
+      const output = cli('rm', '-f', '-r', dir);
+      output.stderr.should.equal('');
+      output.code.should.equal(0);
+      fs.existsSync(dir).should.equal(false);
+    } finally {
+      shell.rm('-rf', dir);
+    }
+  });
+
   it('works for commands with no output', () => {
     let output = cli('cp', 'README.md', 'deleteme');
     output.stdout.should.equal('');

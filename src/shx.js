@@ -100,6 +100,16 @@ exports.shx = function shx(argv) {
   // Set shell.config with parsed options
   Object.assign(shell.config, parsedArgs);
 
+  if (fnName === 'rm') {
+    const start = argv.indexOf(fnName, 2) + 1;
+    let count = 0;
+    while (/^-[frR]+$/.test(argv[start + count])) count++;
+    if (count > 1) {
+      const flags = args.splice(0, count).map((arg) => arg.slice(1));
+      args.unshift(`-${flags.join('')}`);
+    }
+  }
+
   // Workaround for sed syntax
   let ret;
   if (fnName === 'sed') {
